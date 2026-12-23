@@ -1,36 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { _x, sprintf } from '@wordpress/i18n';
+import { settings } from '..';
 import type { NavigationLinkAttributes } from '../types';
 
-/**
- * The `label` function extracted for isolated testing.
- * This avoids importing the full settings object which has complex dependencies.
- *
- * @param attributes    Block attributes.
- * @param root0         Options object.
- * @param root0.context The context for the label.
- * @return The label for the given context.
- */
-const getLabel = (
-	attributes: NavigationLinkAttributes | null | undefined,
-	{ context }: { context?: string }
-): string | undefined => {
-	if ( context === 'list-view' ) {
-		return attributes?.label;
-	}
-
-	if ( context === 'appender' ) {
-		const type = attributes?.type || 'link';
-		return sprintf(
-			/* translators: %s: block type (e.g., 'page', 'post', 'category') */
-			_x( 'Add %s', 'add default block type' ),
-			type
-		);
-	}
-
-	// Backwards compatibility - return label for unknown contexts
-	return attributes?.label;
-};
+// Widened so that the tests can also pass missing attributes and context.
+const getLabel = settings!.label as (
+	attributes: Partial< NavigationLinkAttributes > | null | undefined,
+	options: { context?: string }
+) => string | undefined;
 
 describe( 'Navigation Link Block Labelling', () => {
 	describe( 'appender context', () => {
