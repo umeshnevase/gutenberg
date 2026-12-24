@@ -9,6 +9,7 @@
 ### Bug Fixes
 
 -   Open the home page for editing when the preview canvas of a route that names no post type or post, such as the home route, is clicked. Before, clicking it did nothing ([#87409](https://github.com/WordPress/gutenberg/pull/87409)).
+-   Save button: Keep white text on admin color schemes whose primary button showed dark text in the sidebar ([#86309](https://github.com/WordPress/gutenberg/issues/86309)).
 
 ## 0.29.0 (2026-12-16)
 

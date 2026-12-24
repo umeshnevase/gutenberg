@@ -23,6 +23,7 @@
 -   Cutting with the keyboard no longer overwrites the clipboard, or removes locked blocks inside a partial selection, when the selection includes a block that can't be removed ([#88796](https://github.com/WordPress/gutenberg/pull/88796)).
 -   `resetBlocks`: Stop unchanged controlled inner blocks, such as those of a Template Part, from being reported as an edit to their entity ([#89006](https://github.com/WordPress/gutenberg/pull/89006)).
 -   Keep the selection inside controlled inner blocks when the root blocks are reset ([#89011](https://github.com/WordPress/gutenberg/pull/89011)).
+-   Elements: Stop the link color popover from changing height when the contrast warning appears or disappears ([#86309](https://github.com/WordPress/gutenberg/issues/86309)).
 
 ### Internal
 

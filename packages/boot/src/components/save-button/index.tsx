@@ -18,11 +18,18 @@ import {
 	Tooltip,
 	useKeyboardShortcutProps,
 } from '@wordpress/ui';
+import { DEFAULT_THEME_SETTINGS, ThemeProvider } from '@wordpress/theme';
 import styles from './style.module.scss';
 import useSaveShortcut from '../save-panel/use-save-shortcut';
 import { unlock } from '../../lock-unlock';
 
 const { EntitiesSavedStates } = unlock( coreDataPrivateApis );
+
+/*
+ * The button takes its colors from the light content background rather than
+ * the sidebar's, so its fill and white label match the rest of wp-admin.
+ */
+const BUTTON_COLOR = { background: DEFAULT_THEME_SETTINGS.color.background };
 
 export default function SaveButton() {
 	const [ isSaveViewOpen, setIsSaveViewOpened ] = useState( false );
@@ -101,39 +108,41 @@ export default function SaveButton() {
 
 	return (
 		<>
-			<Tooltip.Root>
-				<Tooltip.Trigger
-					{ ...targetProps }
-					render={
-						<WCButton
-							variant="primary"
-							size="compact"
-							onClick={ () => setIsSaveViewOpened( true ) }
-							onBlur={ hideSavedState }
-							disabled={ disabled }
-							accessibleWhenDisabled
-							isBusy={ isSaving }
-							className={ styles[ 'save-button' ] }
-							icon={ isInSavedState ? check : undefined }
-						/>
-					}
-				>
-					{ label }
-					{ descriptionId && (
-						<KeyboardShortcutDescription
-							descriptionId={ descriptionId }
+			<ThemeProvider color={ BUTTON_COLOR }>
+				<Tooltip.Root>
+					<Tooltip.Trigger
+						{ ...targetProps }
+						render={
+							<WCButton
+								variant="primary"
+								size="compact"
+								onClick={ () => setIsSaveViewOpened( true ) }
+								onBlur={ hideSavedState }
+								disabled={ disabled }
+								accessibleWhenDisabled
+								isBusy={ isSaving }
+								className={ styles[ 'save-button' ] }
+								icon={ isInSavedState ? check : undefined }
+							/>
+						}
+					>
+						{ label }
+						{ descriptionId && (
+							<KeyboardShortcutDescription
+								descriptionId={ descriptionId }
+								shortcut={ shortcut }
+							/>
+						) }
+					</Tooltip.Trigger>
+					<Tooltip.Popup>
+						{ hasChanges && <span>{ label }</span> }
+						<KeyboardShortcutDisplay
+							className={ styles.shortcut }
 							shortcut={ shortcut }
 						/>
-					) }
-				</Tooltip.Trigger>
-				<Tooltip.Popup>
-					{ hasChanges && <span>{ label }</span> }
-					<KeyboardShortcutDisplay
-						className={ styles.shortcut }
-						shortcut={ shortcut }
-					/>
-				</Tooltip.Popup>
-			</Tooltip.Root>
+					</Tooltip.Popup>
+				</Tooltip.Root>
+			</ThemeProvider>
 			{ isSaveViewOpen && (
 				<Modal
 					title={ __( 'Review changes' ) }

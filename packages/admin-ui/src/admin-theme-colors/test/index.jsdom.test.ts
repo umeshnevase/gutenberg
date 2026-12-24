@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { ADMIN_THEME_COLORS, getAdminThemeColors } from '../index';
+import {
+	ADMIN_CONTENT_BACKGROUND,
+	ADMIN_THEME_COLORS,
+	getAdminThemeColors,
+} from '../index';
+// The ramp builders are not public API, so reach into the package source.
+import {
+	buildAccentRamp,
+	buildBgRamp,
+} from '../../../../theme/src/color-ramps/index';
 
 // WCAG contrast between two `#rrggbb` colors.
 function getContrast( a: string, b: string ) {
@@ -21,6 +30,31 @@ describe( 'ADMIN_THEME_COLORS', () => {
 		( _scheme, { primary } ) => {
 			expect( getContrast( primary, '#ffffff' ) ).toBeGreaterThanOrEqual(
 				4.5
+			);
+		}
+	);
+
+	// The Site Editor's primary Save button takes its colors from the content
+	// background, so that its label matches the rest of wp-admin.
+	it.each( [ ...ADMIN_THEME_COLORS ] )(
+		'gives a near white label to the %s brand fill on the content background',
+		( _scheme, { primary } ) => {
+			const { ramp } = buildAccentRamp(
+				'primary',
+				primary,
+				buildBgRamp( ADMIN_CONTENT_BACKGROUND )
+			);
+
+			expect(
+				getContrast( ramp.bgFill1, '#ffffff' )
+			).toBeGreaterThanOrEqual( 4.5 );
+			// The label is near white, not black.
+			const label = ramp.fgFill.replace(
+				/^#(.)(.)(.)$/,
+				'#$1$1$2$2$3$3'
+			);
+			expect( getContrast( label, '#000000' ) ).toBeGreaterThanOrEqual(
+				17
 			);
 		}
 	);
